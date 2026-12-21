@@ -12,8 +12,10 @@
             <a class="navbar-brand" >Latihan UKK</a>
             <div class="navbar-nav me-auto">
                 <a class="nav-link {{ request()->route('dashboard') ? 'active' : '' }}" href="/dashboard">Dashboard</a>
-                <a class="nav-link {{ request()->route('siswa.*') ? 'active' : '' }}" href="{{ route('siswa.index') }}">Siswa</a>
-                <a class="nav-link {{ request()->route('buku*') ? 'active' : '' }}" href="{{ route('buku.index') }}">Buku</a>
+                @if (auth()->user()->role === 'admin')
+                   <a class="nav-link {{ request()->routeIs('siswa.*') ? 'active' : '' }}" href="{{ route('siswa.index') }}">Siswa</a>
+                   <a class="nav-link {{ request()->routeIs('buku*') ? 'active' : '' }}" href="{{ route('buku.index') }}">Buku</a>
+                @endif
             </div>
             <div class="d-flex align-items-center gap-3">
                 <span class="text-light small">{{ Auth::user()->name }}</span>
@@ -22,7 +24,7 @@
                 <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
                 </form>
                 <a href="{{ route('profile.edit') }}" class="btn btn-outline-light btn-sm">
-                    {{ Auth::user()->naame }} (Profile)
+                    {{ Auth::user()->name }} (Profile)
                 </a>
             </div>
         </div>
