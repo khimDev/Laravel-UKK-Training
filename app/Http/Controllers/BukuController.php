@@ -12,9 +12,21 @@ class BukuController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $bukus = Buku::with('kategori')->latest()->get();
+        $query= Buku::with('kategori')->latest();
+
+        if ($request->filled('q')) {
+        $keyword = $request->q;
+        $query->where(function ($q) use ($keyword) {
+            $q->where('judul', 'like', "%{$keyword}%")
+              ->orWhere('kode_buku', 'like', "%{$keyword}%")
+              ->orWhere('penulis', 'like', "%{$keyword}%");
+            });
+        }
+
+        $bukus = $query->get();
+
         return view('buku.index', compact('bukus'));
     }
 
