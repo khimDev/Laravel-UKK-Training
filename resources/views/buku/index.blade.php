@@ -20,6 +20,23 @@
         </div>
     @endif
 
+    <form action="{{ route('buku.index') }}" method="GET" class="row g-2 mb-3">
+        <div class="col-md-5">
+            <input type="text"
+                   name="q"
+                   value="{{ request('q') }}"
+                   class="form-control"
+                   placeholder="Cari judul, kode buku, atau penulis..."
+            >
+        </div>
+        <div class="col-auto">
+            <button type="submit" class="btn btn-lib-primary">Cari</button>
+            @if (request('q'))
+                <a href="{{ route('buku.index') }}" class="btn btn-dark ms-1">Reset</a>
+            @endif
+        </div>
+    </form>
+
     <div class="lib-card overflow-hidden">
         <div class="table-responsive">
             <table class="table lib-table mb-0">
