@@ -3,6 +3,8 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SiswaController;
 use App\Http\Controllers\BukuController;
+use App\Models\Buku;
+use App\Models\Siswa;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -10,7 +12,12 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return view('dashboard');
+    $totalBuku = Buku::count();
+    $totalSiswa = Siswa::count();
+    $totalStok = Buku::sum('stok');
+    $recentBukus = Buku::with('kategori')->latest()->take(5)->get();
+
+    return view('dashboard', compact('totalBuku', 'totalSiswa', 'totalStok', 'recentBukus'));
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
